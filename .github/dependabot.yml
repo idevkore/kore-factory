@@ -9,13 +9,72 @@ updates:
       interval: weekly
       day: monday
     target-branch: develop
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
     # Matches pnpm's minimumReleaseAge, left at its default of 1440 minutes.
     cooldown:
       default-days: 1
     commit-message:
       prefix: build(deps)
+    # A dependency joins the first group whose patterns match it, so the
+    # catch-all stays last. Major updates still get a pull request each.
     groups:
+      mobile:
+        patterns:
+          - "expo"
+          - "expo-*"
+          - "@expo/*"
+          - "babel-preset-expo"
+          - "react-native"
+          - "react-native-*"
+          - "@react-native*"
+          - "@react-navigation/*"
+          - "uniwind"
+        update-types:
+          - minor
+          - patch
+      effect:
+        patterns:
+          - "effect"
+          - "@effect/*"
+        update-types:
+          - minor
+          - patch
+      desktop:
+        patterns:
+          - "electron"
+          - "electron-*"
+          - "@electron/*"
+        update-types:
+          - minor
+          - patch
+      web-ui:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@tanstack/*"
+          - "tailwind*"
+          - "@tailwindcss/*"
+          - "@tiptap/*"
+          - "@tabler/*"
+          - "@shadcn/*"
+          - "zustand"
+        update-types:
+          - minor
+          - patch
+      tooling:
+        patterns:
+          - "@types/*"
+          - "vite"
+          - "vite-*"
+          - "@vitejs/*"
+          - "vitest"
+          - "@vitest/*"
+          - "playwright"
+          - "playwright-*"
+          - "knip"
+        update-types:
+          - minor
+          - patch
       minor-and-patch:
         patterns:
           - "*"
